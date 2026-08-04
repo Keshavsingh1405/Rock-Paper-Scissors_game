@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A modern Rock Paper Scissors game with sleek design and smooth gameplay">
+    <title>Rock Paper Scissors - Modern Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="confetti-container" id="confettiContainer" aria-hidden="true"></div>
+
+    <main class="game-wrapper" role="main">
+        <header class="game-header">
+            <h1 class="game-title" aria-label="Rock Paper Scissors">
+                <span class="title-icon">🪨</span>
+                <span class="title-text">ROCK PAPER SCISSORS</span>
+                <span class="title-icon">✂️</span>
+            </h1>
+            <p class="game-subtitle">Challenge the computer in this classic battle of wits!</p>
+        </header>
+
+        <section class="game-container glass" aria-label="Game Area">
+            <div class="controls-bar" aria-label="Game Controls">
+                <div class="mode-toggle" role="group" aria-label="Game Mode">
+                    <button class="mode-btn active" data-mode="free" aria-pressed="true">
+                        <span class="mode-icon">🎮</span> Free Play
+                    </button>
+                    <button class="mode-btn" data-mode="bestof5" aria-pressed="false">
+                        <span class="mode-icon">🏆</span> Best of 5
+                    </button>
+                </div>
+                <div class="utility-buttons">
+                    <button class="utility-btn" id="soundToggle" aria-label="Toggle sound effects" title="Toggle Sound">
+                        <span class="sound-icon" id="soundIcon">🔊</span>
+                    </button>
+                    <button class="utility-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle Theme">
+                        <span class="theme-icon" id="themeIcon">🌙</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="round-info" aria-live="polite">
+                <div class="round-number">Round <span id="roundNumber">1</span></div>
+                <div class="best-of-info" id="bestOfInfo" hidden>Best of 5 — First to 3 wins</div>
+            </div>
+
+            <div class="scoreboard" aria-label="Scoreboard">
+                <div class="score-card player-score">
+                    <div class="score-avatar">🧑</div>
+                    <div class="score-label">Player</div>
+                    <div class="score-value" id="playerScore" aria-label="Player Score">0</div>
+                </div>
+                <div class="score-card draw-score">
+                    <div class="score-avatar">🤝</div>
+                    <div class="score-label">Draws</div>
+                    <div class="score-value" id="drawScore" aria-label="Draw Count">0</div>
+                </div>
+                <div class="score-card computer-score">
+                    <div class="score-avatar">🤖</div>
+                    <div class="score-label">Computer</div>
+                    <div class="score-value" id="computerScore" aria-label="Computer Score">0</div>
+                </div>
+            </div>
+
+            <div class="win-percentage" aria-live="polite">
+                <span class="stat-label">Win Rate:</span>
+                <span class="stat-value" id="winPercentage">0%</span>
+            </div>
+
+            <div class="battle-arena" aria-label="Player vs Computer Arena">
+                <div class="arena-side player-side" id="playerSide">
+                    <div class="arena-label">Your Choice</div>
+                    <div class="choice-display" id="playerChoice" aria-label="Player choice">
+                        <span class="choice-emoji">❓</span>
+                    </div>
+                    <div class="choice-name" id="playerChoiceName">—</div>
+                </div>
+
+                <div class="vs-indicator" aria-hidden="true">
+                    <div class="vs-text">VS</div>
+                    <div class="vs-line"></div>
+                </div>
+
+                <div class="arena-side computer-side" id="computerSide">
+                    <div class="arena-label">Computer</div>
+                    <div class="choice-display" id="computerChoice" aria-label="Computer choice">
+                        <span class="choice-emoji">❓</span>
+                    </div>
+                    <div class="choice-name" id="computerChoiceName">—</div>
+                </div>
+            </div>
+
+            <div class="result-area" id="resultArea" aria-live="assertive">
+                <div class="result-message" id="resultMessage">Choose your weapon to start!</div>
+                <div class="result-detail" id="resultDetail"></div>
+            </div>
+
+            <div class="choice-buttons" role="group" aria-label="Choose your weapon">
+                <button class="choice-btn rock-btn" data-choice="rock" aria-label="Choose Rock (Keyboard shortcut: R)">
+                    <span class="choice-btn-emoji">🪨</span>
+                    <span class="choice-btn-label">ROCK</span>
+                    <kbd class="shortcut" aria-hidden="true">R</kbd>
+                </button>
+                <button class="choice-btn paper-btn" data-choice="paper" aria-label="Choose Paper (Keyboard shortcut: P)">
+                    <span class="choice-btn-emoji">📄</span>
+                    <span class="choice-btn-label">PAPER</span>
+                    <kbd class="shortcut" aria-hidden="true">P</kbd>
+                </button>
+                <button class="choice-btn scissors-btn" data-choice="scissors" aria-label="Choose Scissors (Keyboard shortcut: S)">
+                    <span class="choice-btn-emoji">✂️</span>
+                    <span class="choice-btn-label">SCISSORS</span>
+                    <kbd class="shortcut" aria-hidden="true">S</kbd>
+                </button>
+            </div>
+
+            <div class="game-over-banner" id="gameOverBanner" hidden role="alert">
+                <div class="game-over-title" id="gameOverTitle"></div>
+                <div class="game-over-subtitle" id="gameOverSubtitle"></div>
+                <button class="play-again-btn" id="playAgainBtn">
+                    <span>🔄</span> Play Again
+                </button>
+            </div>
+
+            <div class="action-buttons">
+                <button class="reset-btn" id="resetBtn" aria-label="Reset Game">
+                    <span class="reset-icon">♻️</span> RESET GAME
+                </button>
+            </div>
+        </section>
+
+        <section class="history-section glass" aria-label="Round History">
+            <div class="history-header">
+                <h2 class="history-title">📜 Round History</h2>
+                <button class="clear-history-btn" id="clearHistoryBtn" aria-label="Clear history">Clear</button>
+            </div>
+            <div class="history-list" id="historyList" role="list">
+                <div class="history-empty">No rounds played yet. Make your first move!</div>
+            </div>
+        </section>
+
+        <footer class="game-footer">
+            <p class="footer-tip">💡 Tip: Use keyboard shortcuts R, P, S for quick moves</p>
+            <p class="footer-copy">© 2026 Rock Paper Scissors — Crafted with ❤️</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
